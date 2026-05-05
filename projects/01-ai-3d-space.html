@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will it fit, will it look right? — Hyunjin Shin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #999;
+    --line: #e8e8e8;
+    --line-soft: #f0f0f0;
+    --blur-1: #d4e4ff;
+    --blur-2: #ffe0d0;
+    --blur-3: #e8d4ff;
+    --accent: #ff4500;
+
+    --display: 'Archivo', -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* === BACKGROUND BLOBS === */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 480px; height: 480px; background: var(--blur-1); top: -100px; right: -120px; }
+  .blob-2 { width: 360px; height: 360px; background: var(--blur-2); top: 60vh; left: -100px; }
+  .blob-3 { width: 280px; height: 280px; background: var(--blur-3); top: 130vh; right: 20%; opacity: 0.35; }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--ink); }
+  .back-arrow { display: inline-block; transition: transform 0.2s; }
+  .back-link:hover .back-arrow { transform: translateX(-3px); }
+
+  /* === PAGE WRAPPER === */
+  .page {
+    padding-top: 100px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === PROJECT HEADER === */
+  .project-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+  }
+  .project-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .project-label::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--ink-mute);
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 144;
+  }
+  .project-subtitle {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  /* === PROJECT LAYOUT === */
+  .project-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* === META SIDEBAR === */
+  .meta-sidebar {
+    position: sticky;
+    top: 120px;
+  }
+  .meta-block {
+    margin-bottom: 40px;
+  }
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .meta-value {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .meta-value.accent {
+    color: var(--accent);
+  }
+  .meta-list {
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .meta-list li::before {
+    content: '— ';
+    color: var(--ink-mute);
+  }
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .meta-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--ink-soft);
+  }
+
+  /* === PROJECT BODY === */
+  .project-body {
+    max-width: 720px;
+  }
+
+  .project-body h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    margin-top: 80px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-body h2:first-child { margin-top: 0; }
+
+  .project-body h3 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 12px;
+    margin-top: 48px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .project-body p {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+
+  .project-body ul {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .project-body ul li {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .project-body ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-mute);
+  }
+
+  /* Blockquote */
+  .project-body blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 28px;
+    margin: 48px 0;
+  }
+  .project-body blockquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 0;
+    font-variation-settings: "opsz" 72;
+  }
+
+  /* Divider */
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--line);
+    margin: 80px 0;
+  }
+
+  /* === IMAGE PLACEHOLDERS === */
+  .img-placeholder {
+    border: 1.5px dashed var(--line);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 48px 0;
+    background: var(--line-soft);
+  }
+  .img-placeholder.ratio-16-9 { aspect-ratio: 16 / 9; }
+  .img-placeholder.ratio-1-1 { aspect-ratio: 1 / 1; }
+  .img-placeholder span {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+  }
+
+  /* === CASE MEDIA === */
+  .case-image,
+  .case-video {
+    margin: 48px 0;
+  }
+  .case-image img,
+  .case-video video {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+  figcaption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+  }
+
+  /* Title italic accent */
+  .project-title em {
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+
+  /* === NEXT PROJECT === */
+  .next-project {
+    border-top: 1px solid var(--line);
+    padding: 60px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .next-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 16px;
+  }
+  .next-link {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72;
+    transition: color 0.2s;
+  }
+  .next-link:hover { color: var(--accent); }
+  .next-arrow { transition: transform 0.3s; }
+  .next-link:hover .next-arrow { transform: translateX(4px); }
+
+  /* === MOBILE === */
+  @media (max-width: 1024px) {
+    .project-layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .meta-sidebar {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 48px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .project-header { padding: 60px 24px 40px; }
+    .project-layout { padding: 0 24px 80px; }
+    .meta-sidebar { grid-template-columns: 1fr; }
+    .next-project { padding: 48px 24px; }
+    .blob-1 { width: 300px; height: 300px; }
+    .blob-2 { width: 240px; height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="../portfolio.html" class="back-link">
+    <span class="back-arrow">←</span>
+    Back
+  </a>
+</nav>
+
+<div class="page">
+
+  <!-- PROJECT HEADER -->
+  <header class="project-header">
+    <div class="project-label">01 / AI/UX · 2025</div>
+    <h1 class="project-title">Will it fit, will it look <em>right</em>?</h1>
+    <p class="project-subtitle">A 3D simulation that lets users place LG home appliances in their own space</p>
+  </header>
+
+  <!-- PROJECT LAYOUT -->
+  <div class="project-layout">
+
+    <!-- SIDEBAR META -->
+    <aside class="meta-sidebar">
+      <div class="meta-block">
+        <div class="meta-label">Period</div>
+        <div class="meta-value">May 2025 – November 2025</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Role</div>
+        <div class="meta-value accent">UX Lead</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Company</div>
+        <div class="meta-value">Right Brain<br>× LG Electronics</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Key Responsibilities</div>
+        <ul class="meta-list">
+          <li>Service concept &amp; UX strategy</li>
+          <li>User flows &amp; interactions</li>
+          <li>Client communication</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Outcome</div>
+        <ul class="meta-list">
+          <li>Shipped to production</li>
+          <li>HCI Korea 2026 Poster</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Tags</div>
+        <div class="meta-tags">
+          <span class="meta-tag">AI/UX</span>
+          <span class="meta-tag">3D Simulation</span>
+          <span class="meta-tag">E-commerce</span>
+          <span class="meta-tag">Spatial UX</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- BODY CONTENT -->
+    <main class="project-body">
+
+      <h2>Introduction</h2>
+      <p>
+        "Will this refrigerator look right in our home?"<br>
+        "Will this TV actually fit our living room?"
+      </p>
+      <p>
+        Customers facing a major appliance purchase hesitate between two questions — the aesthetic one (does it match?) and the dimensional one (does it fit?). Online photos and spec sheets can't answer either well, and since major appliances stay with us for ten years on average, the hesitation is rational.
+      </p>
+      <p>
+        LGE.com set out to address this through 3D simulation. Users photograph their space, AI converts it into a 3D environment, and LG home appliances appear as 3D objects to be rotated, moved, and arranged. I led UX planning and design end-to-end.
+      </p>
+
+      <h2>Challenge</h2>
+      <p>
+        The initial design challenge was clear: help users confirm "fit" and "look" themselves before purchase, without making the simulation feel like a complicated procedure. The interface had to answer two distinct questions at once — the aesthetic and the dimensional.
+      </p>
+
+      <h2>Process</h2>
+
+      <h3>Easy and Fun — keeping the entry simple</h3>
+      <p>
+        Behind the scenes, the system handled complex 3D analysis. But the user-facing experience was reduced to two actions: <strong>Capture. Place.</strong> Capture conditions (visible ceiling, floor coverage, tilt range) were translated from rules-as-text into <strong>real-time feedback inside the camera viewfinder.</strong>
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/01-ai-3d-space/easyandfun.png"
+             alt="Capture. Place. — the simplified entry flow">
+        <figcaption>Capture. Place.</figcaption>
+      </figure>
+
+      <h3>Designing the Fit interface</h3>
+      <p>
+        3D placement is visually engaging, but for appliances, "does it fit?" matters more than "does it look nice?" I designed rotation and movement interactions on 3D objects, paired with spatial cues that let users sense how much volume an appliance would actually occupy.
+      </p>
+
+      <h3>A flow that invites trying again</h3>
+      <p>
+        Placement is rarely a one-shot decision. Users needed to try multiple combinations to discover what truly matched. The flow had to feel light enough to try and re-try without procedural weight.
+      </p>
+
+      <h2>Outcome</h2>
+      <p>
+        The design was implemented in the live LGE.com service, addressing both the aesthetic and dimensional questions that drive purchase hesitation.
+      </p>
+
+      <figure class="case-video">
+        <video controls playsinline preload="metadata">
+          <source src="../images/projects/01-ai-3d-space/video_full.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <figcaption>Full service flow</figcaption>
+      </figure>
+
+      <div class="section-divider"></div>
+
+      <h2>What this project opened</h2>
+      <p>
+        But the project did not end neatly.
+      </p>
+      <p>
+        Generative AI's process of converting space to 3D involves structural uncertainty. The same photo can yield different results depending on lighting and angle, and object compositing often leaves subtle awkwardness. As a UX designer, I tried to address this by giving users multiple attempts to converge on results they wanted. But honestly — <strong>I did not fully solve AI uncertainty within the UX flow itself.</strong>
+      </p>
+      <p>
+        The question — <em>"what should the UX process look like when the underlying technology is fundamentally imperfect?"</em> — could not be answered through a single project's design decisions. So it moved into research (HCI Korea 2026 Poster).
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/01-ai-3d-space/AI_uncertainty.png"
+             alt="An AI–UX Design Process for Generative Image AI">
+        <figcaption>An AI–UX Design Process for Generative Image AI — HCI Korea 2026 Poster</figcaption>
+      </figure>
+
+      <div class="section-divider"></div>
+
+      <h2>Takeaway</h2>
+      <p>
+        User hesitation often hides two distinct kinds of questions — aesthetic and dimensional. Designing for only one leaves the work incomplete.
+      </p>
+      <p>
+        And <strong>there are problems a designer can solve within a project, and problems that cannot be solved there.</strong> Issues like AI uncertainty, embedded deeply in the structure of the technology, are not resolved through individual UX decisions. They require revisiting the design process itself — a direction now leading me toward PhD work.
+      </p>
+
+    </main>
+  </div>
+
+  <!-- NEXT PROJECT -->
+  <div class="next-project">
+    <div class="next-label">Next project</div>
+    <a href="02-walking-reward.html" class="next-link">
+      Walking from data to motivation
+      <span class="next-arrow">→</span>
+    </a>
+  </div>
+
+</div>
+
+<script>
+  const blobs = document.querySelectorAll('.blob');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    blobs.forEach((b, i) => {
+      const speed = (i + 1) * 0.04;
+      b.style.transform = `translateY(${y * speed}px)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>

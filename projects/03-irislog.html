@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irislog — Hyunjin Shin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #999;
+    --line: #e8e8e8;
+    --line-soft: #f0f0f0;
+    --blur-1: #d4e4ff;
+    --blur-2: #ffe0d0;
+    --blur-3: #e8d4ff;
+    --accent: #ff4500;
+
+    --display: 'Archivo', -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* === BACKGROUND BLOBS === */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 480px; height: 480px; background: var(--blur-1); top: -100px; right: -120px; }
+  .blob-2 { width: 360px; height: 360px; background: var(--blur-2); top: 60vh; left: -100px; }
+  .blob-3 { width: 280px; height: 280px; background: var(--blur-3); top: 130vh; right: 20%; opacity: 0.35; }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--ink); }
+  .back-arrow { display: inline-block; transition: transform 0.2s; }
+  .back-link:hover .back-arrow { transform: translateX(-3px); }
+
+  /* === PAGE WRAPPER === */
+  .page {
+    padding-top: 100px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === PROJECT HEADER === */
+  .project-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+  }
+  .project-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .project-label::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--ink-mute);
+  }
+
+  /* Two-line title structure */
+  .project-title-question {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.5vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-variation-settings: "opsz" 144;
+  }
+  .project-title em {
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+  .project-subtitle {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  /* === PROJECT LAYOUT === */
+  .project-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* === META SIDEBAR === */
+  .meta-sidebar {
+    position: sticky;
+    top: 120px;
+  }
+  .meta-block { margin-bottom: 40px; }
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .meta-value {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .meta-value.accent { color: var(--accent); }
+  .meta-list {
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .meta-list li::before {
+    content: '— ';
+    color: var(--ink-mute);
+  }
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .meta-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--ink-soft);
+  }
+
+  /* === PROJECT BODY === */
+  .project-body { max-width: 720px; }
+
+  .project-body h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    margin-top: 80px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-body h2:first-child { margin-top: 0; }
+
+  .project-body h3 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+    margin-top: 48px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .project-body p {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .project-body p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .project-body p em {
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .project-body ul {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .project-body ul li {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .project-body ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-mute);
+  }
+
+  /* Blockquote */
+  .project-body blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 28px;
+    margin: 48px 0;
+  }
+  .project-body blockquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-body blockquote p:last-child { margin-bottom: 0; }
+  .blockquote-cite {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute);
+    font-style: normal;
+    display: block;
+    margin-top: 12px;
+  }
+
+  /* Divider */
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--line);
+    margin: 80px 0;
+  }
+
+  /* === IMAGE PLACEHOLDERS === */
+  .img-placeholder {
+    border: 1.5px dashed var(--line);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 48px 0;
+    background: var(--line-soft);
+  }
+  .img-placeholder.ratio-16-9 { aspect-ratio: 16 / 9; }
+  .img-placeholder.ratio-1-1 { aspect-ratio: 1 / 1; }
+  .img-placeholder span {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+  }
+
+  /* === CASE MEDIA === */
+  .case-image,
+  .case-video {
+    margin: 48px 0;
+  }
+  .case-image img,
+  .case-video video {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+  .case-video.portrait {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+  .case-video.portrait video {
+    width: auto;
+    max-width: 240px;
+    max-height: 480px;
+    border-radius: 4px;
+  }
+  .case-video.portrait figcaption {
+    color: #666;
+  }
+  figcaption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+  }
+
+  /* === PROJECT NAV === */
+  .project-nav {
+    border-top: 1px solid var(--line);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-item.nav-next { align-items: flex-end; }
+  .nav-dir-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+  .nav-link {
+    font-family: var(--serif);
+    font-size: clamp(15px, 1.8vw, 22px);
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--accent); }
+  .nav-arrow { transition: transform 0.3s; }
+  .nav-item.nav-prev .nav-link:hover .nav-arrow { transform: translateX(-4px); }
+  .nav-item.nav-next .nav-link:hover .nav-arrow { transform: translateX(4px); }
+
+  /* === MOBILE === */
+  @media (max-width: 1024px) {
+    .project-layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .meta-sidebar {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 48px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .project-header { padding: 60px 24px 40px; }
+    .project-layout { padding: 0 24px 80px; }
+    .meta-sidebar { grid-template-columns: 1fr; }
+    .project-nav { padding: 48px 24px; flex-direction: column; gap: 32px; }
+    .nav-item.nav-next { align-items: flex-start; }
+    .blob-1 { width: 300px; height: 300px; }
+    .blob-2 { width: 240px; height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="../portfolio.html" class="back-link">
+    <span class="back-arrow">←</span>
+    Back
+  </a>
+</nav>
+
+<div class="page">
+
+  <!-- PROJECT HEADER -->
+  <header class="project-header">
+    <div class="project-label">03 / Research · 2023</div>
+    <p class="project-title-question">How are you feeling now?</p>
+    <h1 class="project-title">Translating <em>emotion</em> into awareness.</h1>
+    <p class="project-subtitle">Master's thesis on workplace self-awareness through emotion recording</p>
+  </header>
+
+  <!-- PROJECT LAYOUT -->
+  <div class="project-layout">
+
+    <!-- SIDEBAR META -->
+    <aside class="meta-sidebar">
+      <div class="meta-block">
+        <div class="meta-label">Period</div>
+        <div class="meta-value">Aug 2021 – Jun 2023</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Role</div>
+        <div class="meta-value accent">Researcher &amp; Designer</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Institution</div>
+        <div class="meta-value">Umeå Institute of Design<br>MFA in Interaction Design</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Key Responsibilities</div>
+        <ul class="meta-list">
+          <li>Research question &amp; methodology</li>
+          <li>12 interviews · 2 workshops · 33-person survey</li>
+          <li>Prototype: Irislog</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Outcome</div>
+        <ul class="meta-list">
+          <li>MFA thesis (Umeå UID)</li>
+          <li>Foundation for emotionally intelligent UX</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Tags</div>
+        <div class="meta-tags">
+          <span class="meta-tag">Research</span>
+          <span class="meta-tag">HCI</span>
+          <span class="meta-tag">Emotional Design</span>
+          <span class="meta-tag">MFA Thesis</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- BODY CONTENT -->
+    <main class="project-body">
+
+      <h2>Introduction</h2>
+      <p>
+        "My emotions changed how I worked, before I knew they were changing how I worked."
+      </p>
+      <p>
+        This thesis began with my own experience. As a UX designer in Korea, I had spent years inside the relationships of work — the trust built between colleagues, the emotional weather of a team, the way an atmosphere could quietly shape what got made. When I moved to Sweden for my MFA, that ground shifted. As a non-native English speaker working in international groups, I noticed how emotions rippled across collaboration: anxiety closing me off, patience from a teammate opening me back up.
+      </p>
+      <p>
+        That observation pointed to something larger. Emotions in the workplace are not a side issue or background noise. They actively shape how people think, decide, and work together — and yet most workplace tools treat them as if they don't exist.
+      </p>
+
+      <blockquote>
+        <p>"For a long time, emotions were viewed as noise, a nuisance, something to be ignored. But emotions are not noise — they are data."</p>
+        <cite class="blockquote-cite">— Sigal Barsade (2020)</cite>
+      </blockquote>
+
+      <p>
+        I wanted to ask: Could interaction design treat emotions as data, without making them feel reduced? Could a service help people see their own emotions clearly enough to respond to them more intentionally — and through that, shape healthier workplaces?
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/03-irislog/emotion_01.png"
+             alt="Introduction visual — emotion in the workplace">
+        <figcaption>Emotions in the workplace</figcaption>
+      </figure>
+
+      <h2>Research Question</h2>
+      <p>
+        Workplaces already address emotions in indirect ways — through HR policies, team-building activities, mental health benefits. But what's often missing is something more fundamental: <strong>self-awareness</strong>. Before emotional intelligence can be practiced, the individual needs a way to recognize what they're actually feeling.
+      </p>
+      <p>
+        Through background research in psychology, sociology, and HCI, I identified three lenses that framed the problem:
+      </p>
+      <p>
+        <strong>Emotion at work</strong> is well-studied in psychology and organizational behavior, but rarely translated into everyday tools that individuals can use.
+      </p>
+      <p>
+        <strong>Emotional contagion</strong> (Barsade, 2002) showed how one person's emotional state ripples through a team — amplifying the stakes of personal awareness.
+      </p>
+      <p>
+        <strong>Self-awareness as the foundation.</strong> Multiple psychology researchers converge on the same starting point: emotional regulation begins with noticing.
+      </p>
+
+      <blockquote>
+        <p>How might a design tool help workplace individuals become more aware of their own emotions — without reducing those emotions to data points?</p>
+      </blockquote>
+
+      <h2>Process</h2>
+      <p>
+        The research and design process unfolded across five layers, each informing the next.
+      </p>
+
+      <h3>Research</h3>
+      <p>
+        <strong>Interviews (12 participants).</strong> I spoke with workers across Korea, Sweden, the Netherlands, Norway, and the U.S. — designers, managers, marketers, strategists, school officers — including both team leaders and members, in fully remote, hybrid, and in-person setups.
+      </p>
+      <p>
+        The conversations revealed unexpected diversity. Some saw colleagues as family; others viewed workplace emotion as unnecessary overhead. Cultural differences emerged — the Swedish concept of <em>fika</em> as relational infrastructure, Korean workplace culture's different approach to emotional expression. But across all this difference, a pattern held: people who actively engaged with team emotional dynamics reported higher job satisfaction, regardless of role or geography.
+      </p>
+      <p>
+        <strong>Workshops (2 sessions, 10 participants).</strong> The first explored how participants expressed emotions and interpreted others'. The second examined how emotions shifted during work and how people made sense of those shifts. Both surfaced an important insight: <strong>giving people time to gather their thoughts before describing emotions changed what they could articulate.</strong> The five seconds before speaking mattered as much as the words themselves.
+      </p>
+      <p>
+        <strong>Survey (33 participants, Korea + Sweden).</strong> I wanted to test whether cultural context produced sharply different attitudes toward workplace emotion. Surprisingly, both groups reported high satisfaction in job, team, and relationships — challenging my assumption that the Swedish context would be uniformly more positive.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/03-irislog/workshop_01.png"
+             alt="Workshop session with participants">
+        <figcaption>Workshop session — exploring emotional expression</figcaption>
+      </figure>
+
+      <h3>Synthesis: Self-awareness as the entry point</h3>
+      <p>
+        Across methods, one finding kept returning: people who addressed workplace emotion well shared a foundation of self-awareness — the practice of noticing what they were feeling, in the moment.
+      </p>
+      <p>
+        Self-awareness, the research kept saying, is the first step that makes everything else possible.
+      </p>
+
+      <h3>Design Concept: Irislog</h3>
+      <p>
+        I developed <em>Irislog</em>, an emotion-recording service designed around three principles:
+      </p>
+      <p>
+        <strong>1. At least five seconds.</strong> Most emotion-tracking apps optimize for speed — pick an emoji, tap submit. But the research showed that the pause itself was the value. Irislog deliberately slows the user down, asking them to first feel the energy of the emotion, then its valence, then name it. The friction is the feature.
+      </p>
+      <p>
+        <strong>2. Visualize, don't just label.</strong> Words and emojis flatten emotions into a pre-defined set. Irislog uses abstract visual imagery, drawn from artists like James Turrell, to give users room for nuance and interpretation. Emotions are not only named — they are seen.
+      </p>
+      <p>
+        <strong>3. The eye as metaphor.</strong> I chose the human iris as the visual centerpiece. The pupillary reflex — pupils dilating with interest, contracting with disengagement — is one of the few involuntary signals our body gives. <em>The eye cannot lie.</em> Designing around this metaphor was a way of honoring the authenticity the service was trying to invite.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/03-irislog/visual_01.png"
+             alt="Visual exploration of emotions through abstract imagery">
+        <figcaption>Visual exploration — emotions as abstract imagery</figcaption>
+      </figure>
+
+      <h3>Prototype &amp; Test</h3>
+      <p>
+        The prototype was iterated through self-recording experiments (my own, two weeks) and four-person user testing. The framework borrowed structure from Mark Brackett's Mood Meter (2020), combined with Barsade's Ripple Effect model.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/03-irislog/emotion_final.png"
+             alt="Final Irislog prototype interface">
+        <figcaption>Irislog — final prototype</figcaption>
+      </figure>
+
+      <figure class="case-video portrait">
+        <video controls playsinline preload="metadata">
+          <source src="../images/projects/03-irislog/video_emotion_01.mov" type="video/quicktime">
+          <source src="../images/projects/03-irislog/video_emotion_01.mov" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <figcaption>Irislog interaction demo</figcaption>
+      </figure>
+
+      <div class="section-divider"></div>
+
+      <h2>Findings &amp; Reflection</h2>
+      <p>
+        <strong>Self-recording reduces in-the-moment intensity.</strong> During my own two-week diary, periods of high stress visibly softened through the act of recording — not because the emotion changed, but because the act of <em>seeing it</em> gave me distance.
+      </p>
+      <p>
+        <strong>Visualization opens what language closes.</strong> When emotions were represented through abstract images instead of fixed labels, users described feeling "more space to be honest." The looseness of visual interpretation became a permission slip for nuance.
+      </p>
+      <p>
+        <strong>Emotions accumulate as data.</strong> Over time, the history of recorded emotions revealed patterns the individual hadn't noticed in real time. What looked like a single bad day turned out to be the surface of a longer arc — a finding that mirrored Barsade's framing of emotion as data, not noise.
+      </p>
+
+      <div class="section-divider"></div>
+
+      <h2>Takeaway</h2>
+      <p>
+        This thesis taught me that the role of design in emotional domains is not to <em>measure</em> emotion, but to <em>make space</em> for it.
+      </p>
+      <p>
+        Technology has gotten very good at detecting emotion — through facial recognition, biometrics, sentiment analysis. But these approaches treat emotion as something to be extracted from the user. Irislog reversed that direction: the technology held space for the user to come to their own awareness, slowly and on their own terms.
+      </p>
+      <p>
+        The deeper lesson, threading through every interview and workshop, was this:
+      </p>
+
+      <blockquote>
+        <p>Emotions are not data to be captured. They are data to be lived with — and design's role is to help people notice what they already know.</p>
+      </blockquote>
+
+      <p>
+        This research continues to shape how I approach UX work today. The question of how to design technology that strengthens rather than replaces human awareness — especially in the era of generative AI — feels more urgent than ever.
+      </p>
+
+    </main>
+  </div>
+
+  <!-- PROJECT NAV -->
+  <div class="project-nav">
+    <div class="nav-item nav-prev">
+      <div class="nav-dir-label">← Previous</div>
+      <a href="02-walking-reward.html" class="nav-link">
+        <span class="nav-arrow">←</span>
+        Walking from data to motivation
+      </a>
+    </div>
+    <div class="nav-item nav-next">
+      <div class="nav-dir-label">Next →</div>
+      <a href="04-b-zero.html" class="nav-link">
+        Translating mobility into ecosystem
+        <span class="nav-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const blobs = document.querySelectorAll('.blob');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    blobs.forEach((b, i) => {
+      const speed = (i + 1) * 0.04;
+      b.style.transform = `translateY(${y * speed}px)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>

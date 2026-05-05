@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep, light, and connection — Hyunjin Shin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #999;
+    --line: #e8e8e8;
+    --line-soft: #f0f0f0;
+    --blur-1: #d4e4ff;
+    --blur-2: #ffe0d0;
+    --blur-3: #e8d4ff;
+    --accent: #ff4500;
+
+    --display: 'Archivo', -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* === BACKGROUND BLOBS === */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 480px; height: 480px; background: var(--blur-1); top: -100px; right: -120px; }
+  .blob-2 { width: 360px; height: 360px; background: var(--blur-2); top: 60vh; left: -100px; }
+  .blob-3 { width: 280px; height: 280px; background: var(--blur-3); top: 130vh; right: 20%; opacity: 0.35; }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--ink); }
+  .back-arrow { display: inline-block; transition: transform 0.2s; }
+  .back-link:hover .back-arrow { transform: translateX(-3px); }
+
+  /* === PAGE WRAPPER === */
+  .page {
+    padding-top: 100px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === PROJECT HEADER === */
+  .project-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+  }
+  .project-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .project-label::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--ink-mute);
+  }
+  .project-title-question {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.5vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-variation-settings: "opsz" 144;
+  }
+  .project-title em {
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+  .project-subtitle {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  /* === PROJECT LAYOUT === */
+  .project-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* === META SIDEBAR === */
+  .meta-sidebar {
+    position: sticky;
+    top: 120px;
+  }
+  .meta-block { margin-bottom: 40px; }
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .meta-value {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .meta-value.accent { color: var(--accent); }
+  .meta-list {
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .meta-list li::before {
+    content: '— ';
+    color: var(--ink-mute);
+  }
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .meta-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--ink-soft);
+  }
+
+  /* === PROJECT BODY === */
+  .project-body { max-width: 720px; }
+
+  .project-body h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    margin-top: 80px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-body h2:first-child { margin-top: 0; }
+
+  .project-body h3 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+    margin-top: 48px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .project-body p {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .project-body p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .project-body p em {
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .project-body ul {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .project-body ul li {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .project-body ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-mute);
+  }
+
+  /* Blockquote */
+  .project-body blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 28px;
+    margin: 48px 0;
+  }
+  .project-body blockquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-body blockquote p:last-child { margin-bottom: 0; }
+
+  /* Divider */
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--line);
+    margin: 80px 0;
+  }
+
+  /* === IMAGE PLACEHOLDERS === */
+  .img-placeholder {
+    border: 1.5px dashed var(--line);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 48px 0;
+    background: var(--line-soft);
+  }
+  .img-placeholder.ratio-16-9 { aspect-ratio: 16 / 9; }
+  .img-placeholder.ratio-1-1 { aspect-ratio: 1 / 1; }
+  .img-placeholder span {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+  }
+
+  /* === CASE MEDIA === */
+  .case-image {
+    margin: 48px 0;
+  }
+  .case-image img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+  figcaption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+  }
+
+  /* === PROJECT NAV === */
+  .project-nav {
+    border-top: 1px solid var(--line);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-item.nav-next { align-items: flex-end; }
+  .nav-dir-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+  .nav-link {
+    font-family: var(--serif);
+    font-size: clamp(15px, 1.8vw, 22px);
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--accent); }
+  .nav-arrow { transition: transform 0.3s; }
+  .nav-item.nav-prev .nav-link:hover .nav-arrow { transform: translateX(-4px); }
+  .nav-item.nav-next .nav-link:hover .nav-arrow { transform: translateX(4px); }
+
+  /* === MOBILE === */
+  @media (max-width: 1024px) {
+    .project-layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .meta-sidebar {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 48px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .project-header { padding: 60px 24px 40px; }
+    .project-layout { padding: 0 24px 80px; }
+    .meta-sidebar { grid-template-columns: 1fr; }
+    .project-nav { padding: 48px 24px; flex-direction: column; gap: 32px; }
+    .nav-item.nav-next { align-items: flex-start; }
+    .blob-1 { width: 300px; height: 300px; }
+    .blob-2 { width: 240px; height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="../portfolio.html" class="back-link">
+    <span class="back-arrow">←</span>
+    Back
+  </a>
+</nav>
+
+<div class="page">
+
+  <!-- PROJECT HEADER -->
+  <header class="project-header">
+    <div class="project-label">05 / IoT · 2018</div>
+    <h1 class="project-title">Sleep, <em>light</em>, and connection</h1>
+    <p class="project-subtitle">U+IoT Sleep Light · A connected service for the most personal time of day</p>
+  </header>
+
+  <!-- PROJECT LAYOUT -->
+  <div class="project-layout">
+
+    <!-- SIDEBAR META -->
+    <aside class="meta-sidebar">
+      <div class="meta-block">
+        <div class="meta-label">Period</div>
+        <div class="meta-value">2017 – 2019</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Role</div>
+        <div class="meta-value accent">Product Manager</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Company</div>
+        <div class="meta-value">LG Uplus</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Service</div>
+        <div class="meta-value">U+IoT 숙면등<br>(U+IoT Sleep Light)</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Launched</div>
+        <div class="meta-value">October 2018</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Key Responsibilities</div>
+        <ul class="meta-list">
+          <li>End-to-end service planning &amp; UX</li>
+          <li>Pricing, marketing, CX design</li>
+          <li>Cross-functional coordination</li>
+          <li>VOC analysis post-launch</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Outcome</div>
+        <ul class="meta-list">
+          <li>Launched in LG Uplus IoT ecosystem</li>
+          <li>Foundation for PhD research</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Tags</div>
+        <div class="meta-tags">
+          <span class="meta-tag">IoT</span>
+          <span class="meta-tag">Smart Home</span>
+          <span class="meta-tag">Hardware UX</span>
+          <span class="meta-tag">PM</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- BODY CONTENT -->
+    <main class="project-body">
+
+      <h2>Introduction</h2>
+      <p>
+        Sleep is the most private time a user spends. For an IoT service to find a natural place there, it had to answer a basic question: why does IoT belong in the bedroom?
+      </p>
+      <p>
+        U+IoT Sleep Light was LG Uplus's home IoT service combining ambient lighting, sound, and a sleep-state sensor — designed to gently support a user's transition into sleep and out of it.
+      </p>
+      <p>
+        I led the project as Product Manager, owning the full service lifecycle: from concept and UX strategy to pricing, marketing, and post-launch VOC analysis.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/05-u-plus-iot-sleep/b_003.jpg"
+             alt="U+IoT Sleep Light product overview">
+        <figcaption>U+IoT Sleep Light</figcaption>
+      </figure>
+
+      <h2>Challenge</h2>
+      <p>
+        The bedroom is not a typical IoT environment.
+      </p>
+      <p>
+        If daytime IoT speaks the language of efficiency — <em>faster, easier</em> — the bedroom requires something different: <em>quieter, softer</em>. A notification or complex interaction at the moment of falling asleep doesn't just inconvenience the user. It breaks the service entirely.
+      </p>
+      <p>
+        The other challenge was integration. Lighting (hardware), sound output, the sleep-state sensor, the mobile app, and LG Uplus's broader IoT devices all needed to flow as one experience. Users had to enter sleep mode without being aware of devices, and wake during their lightest sleep phase — without ever consciously coordinating any of it.
+      </p>
+
+      <h2>Process</h2>
+      <p>
+        The service centered on two core modes.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/05-u-plus-iot-sleep/planning-001.jpeg"
+             alt="Service planning overview for U+IoT Sleep Light">
+        <figcaption>Service planning overview</figcaption>
+      </figure>
+
+      <h3>Sleep mode — entering rest, gently</h3>
+      <p>
+        A long press on the lamp triggered ambient color temperature and calming sound. When the user fell asleep, the sensor detected it and the system turned off automatically. Users didn't have to consciously "turn things off" before sleeping. <strong>Falling asleep itself became the final interaction.</strong>
+      </p>
+
+      <h3>Wake mode — waking, naturally</h3>
+      <p>
+        Thirty minutes before the user's set wake time, the sensor watched for light sleep cycles. When detected, the lamp gradually brightened and bird sounds played — a transition from darkness to morning shaped by light and sound rather than an abrupt alarm.
+      </p>
+
+      <h3>Beyond the bedroom</h3>
+      <p>
+        Users used the lamp outside sleep hours too. Mood lighting, ASMR and white noise libraries, Bluetooth audio, 16 million colors for ambience, and gesture-based controls. The lamp became less a single-purpose sleep device and more a piece of ambient infrastructure for daily life.
+      </p>
+
+      <h3>Within the IoT ecosystem</h3>
+      <p>
+        U+IoT Sleep Light wasn't a standalone product. It was a participant in LG Uplus's IoT hub — connected to AI remotes, other home devices, and third-party lighting brands. We designed scenarios where falling asleep in the bedroom would turn off the TV and dim the living room lights — a single device orchestrating the home's nighttime flow.
+      </p>
+
+      <h2>Working as a Product Manager</h2>
+      <p>
+        My responsibilities on this project went well beyond design.
+      </p>
+      <ul>
+        <li>Service concept and UX strategy</li>
+        <li>Cross-functional coordination across hardware, app, and firmware teams</li>
+        <li>Pricing structure (monthly subscription) and integration with telecom service plans</li>
+        <li>Direction for marketing campaign messaging</li>
+        <li>Regular VOC analysis from customer service to prioritize post-launch improvements</li>
+      </ul>
+      <p>
+        Owning a service from concept through ship and operation — understanding how planning, design, hardware, and operations move together to reach the user — became a foundation for everything I have done since.
+      </p>
+
+      <h2>Outcome</h2>
+      <p>
+        U+IoT Sleep Light launched in October 2018 and joined LG Uplus's home IoT lineup. It became one example of how a sleep-themed service could find its place within a telecom-driven IoT ecosystem.
+      </p>
+
+      <div class="section-divider"></div>
+
+      <h2>Takeaway</h2>
+      <p>
+        The clearest lesson from this project was that services entering private spaces require a different design language than typical digital services. The bedroom is not a place of efficiency. It is a place of softness. The interface, the interactions, and even the business structure all need to match the texture of that time of day.
+      </p>
+      <p>
+        The project also taught me that an IoT service is only complete when hardware, software, and service operations are unified into a single user experience. Owning that integration as Product Manager remains a foundation of how I approach design today.
+      </p>
+
+    </main>
+  </div>
+
+  <!-- PROJECT NAV -->
+  <div class="project-nav">
+    <div class="nav-item nav-prev">
+      <div class="nav-dir-label">← Previous</div>
+      <a href="04-b-zero.html" class="nav-link">
+        <span class="nav-arrow">←</span>
+        BREATH
+      </a>
+    </div>
+    <div class="nav-item nav-next">
+      <div class="nav-dir-label">All projects</div>
+      <a href="../portfolio.html" class="nav-link">
+        Back to home
+        <span class="nav-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const blobs = document.querySelectorAll('.blob');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    blobs.forEach((b, i) => {
+      const speed = (i + 1) * 0.04;
+      b.style.transform = `translateY(${y * speed}px)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyunjin Shin — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #999;
+    --line: #e8e8e8;
+    --line-soft: #f0f0f0;
+    --blur-1: #d4e4ff;
+    --blur-2: #ffe0d0;
+    --blur-3: #e8d4ff;
+    --accent: #ff4500;
+
+    --display: 'Archivo', -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === BACKGROUND BLOBS === */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 520px; height: 520px; background: var(--blur-1); top: -120px; right: -150px; }
+  .blob-2 { width: 400px; height: 400px; background: var(--blur-2); top: 60vh; left: -120px; }
+  .blob-3 { width: 320px; height: 320px; background: var(--blur-3); top: 130vh; right: 20%; opacity: 0.4; }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  nav .mark {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  nav .menu {
+    display: flex;
+    gap: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  nav .menu a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  nav .menu a:hover { opacity: 0.5; }
+
+  nav .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 32px;
+  }
+  nav .meta .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 0 100px;
+    position: relative;
+  }
+
+  .hero .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero .label::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--ink-mute);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5.5vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 36px;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 .light {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-mute);
+  }
+
+  .hero .intro {
+    max-width: 620px;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+    color: var(--ink-soft);
+    margin-bottom: 48px;
+  }
+  .hero .intro strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .hero .intro em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* === CONTACT LINKS === */
+  .links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .link:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+  .link svg { width: 14px; height: 14px; }
+  .link .arrow { transition: transform 0.3s; }
+  .link:hover .arrow { transform: translate(2px, -2px); }
+
+  /* === SCROLL INDICATOR === */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--ink-mute);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-indicator .arrow-down {
+    display: inline-block;
+    animation: bounceDown 2s infinite;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(6px); opacity: 1; }
+  }
+
+  /* === PIXEL ROW === */
+  .pixel-row {
+    display: flex;
+    gap: 4px;
+    padding: 24px 0;
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .pixel { width: 4px; height: 4px; background: var(--ink); opacity: 0.15; }
+  .pixel:nth-child(3n) { opacity: 0.4; }
+  .pixel:nth-child(7n) { opacity: 0.7; }
+  .pixel:nth-child(13n) { background: var(--accent); opacity: 1; }
+
+  /* === SECTION HEAD === */
+  .section-head {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    align-items: baseline;
+    padding: 80px 0 48px;
+    scroll-margin-top: 80px;
+  }
+  .section-head .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+  .section-head h2 {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .section-head h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-mute);
+  }
+
+  /* === TIMELINE === */
+  .timeline {
+    padding-bottom: 120px;
+    position: relative;
+  }
+  .timeline-track {
+    position: relative;
+    padding-left: 24px;
+  }
+  .timeline-track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line);
+  }
+  .timeline-progress {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 1px;
+    background: var(--ink);
+    height: 0;
+    transition: height 0.1s ease-out;
+  }
+
+  .item {
+    position: relative;
+    padding: 56px 0 56px 80px;
+    border-bottom: 1px solid var(--line-soft);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .item:last-child { border-bottom: none; }
+  .item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 64px;
+    width: 11px;
+    height: 11px;
+    background: var(--bg);
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    transition: all 0.4s;
+    z-index: 2;
+  }
+  .item:hover::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.3);
+  }
+
+  .item-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .item-year {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    padding-top: 12px;
+  }
+  .item-year strong {
+    font-weight: 600;
+  }
+
+  .item-content { max-width: 640px; }
+
+  .item-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .item h3 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .item h3 em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink-mute);
+    font-weight: 400;
+  }
+  .item .company {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .item .desc {
+    font-family: var(--display);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .item .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--ink-soft);
+    background: rgba(255,255,255,0.6);
+  }
+
+  /* === TIMELINE ITEM KICKER === */
+  .item-kicker {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+    letter-spacing: 0;
+    line-height: 1.4;
+    font-variation-settings: "opsz" 72;
+  }
+
+  /* === LINKED ITEM === */
+  .item-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .item-link .item-arrow {
+    display: inline-block;
+    font-size: 16px;
+    color: var(--ink-mute);
+    margin-left: 8px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s;
+    vertical-align: middle;
+  }
+  .item-link:hover .item h3 { color: var(--accent); }
+  .item-link:hover .item-arrow {
+    transform: translate(3px, -3px);
+    color: var(--accent);
+  }
+  .item-link:hover .item::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.3);
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 80px 0 40px;
+    position: relative;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 80px;
+  }
+  .footer-cta {
+    font-family: var(--display);
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .footer-cta em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-mute);
+  }
+  .footer-cta a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 2px solid var(--ink);
+    transition: color 0.3s;
+  }
+  .footer-cta a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .footer-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .container { padding: 0 24px; }
+    nav { padding: 16px 24px; }
+    nav .menu { display: none; }
+    nav .meta { display: none; }
+    .hero { padding: 100px 0 80px; }
+    .section-head {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 80px 0 60px;
+    }
+    .item { padding: 40px 0 40px 40px; }
+    .item::before { top: 48px; }
+    .item-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .item-year { padding-top: 0; }
+    .item-year strong { font-size: 16px; display: inline; margin-right: 12px; }
+    .item h3 { font-size: 22px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .blob-1 { width: 320px; height: 320px; }
+    .blob-2 { width: 280px; height: 280px; }
+    .blob-3 { width: 220px; height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <div class="menu">
+    <a href="#work">Work</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="label">Portfolio · 2026</div>
+    <h1>Hyunjin<br>Shin<span class="light">.</span></h1>
+    <p class="intro">
+      Hi — I'm <strong>Hyunjin Shin</strong>, a designer-researcher in Seoul. I explore the <em>interplay</em> between technological shifts, human behavior, and societal impact — bridging innovation and human values to shape meaningful, <em>life-centered</em> experiences.
+    </p>
+
+    <div class="links">
+      <a href="mailto:zeze102@gmail.com" class="link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Email
+        <span class="arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/hyunjin-shin/" class="link" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.27 18.5v-8.4H5.66v8.4h2.61zM6.97 9a1.51 1.51 0 100-3.03A1.51 1.51 0 006.97 9zm11.53 9.5v-4.6c0-2.42-1.31-3.55-3.06-3.55-1.41 0-2.04.78-2.39 1.32V10.1H10.4v8.4h2.65v-4.69c0-.25.02-.5.09-.68.2-.5.66-1.02 1.43-1.02 1.01 0 1.41.77 1.41 1.9v4.49h2.52z"/></svg>
+        LinkedIn
+        <span class="arrow">↗</span>
+      </a>
+      <a href="/cv.pdf" download class="link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download CV
+        <span class="arrow">↓</span>
+      </a>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>SCROLL</span>
+      <span class="arrow-down">↓</span>
+    </div>
+  </section>
+
+  <!-- PIXEL ROW -->
+  <div class="pixel-row" id="pixelRow"></div>
+
+  <!-- SECTION HEAD -->
+  <div class="section-head" id="work">
+    <div class="num">— 01 / Career</div>
+    <h2>Selected work &amp; experience <em>over the years</em>.</h2>
+  </div>
+
+  <!-- TIMELINE -->
+  <section class="timeline">
+    <div class="timeline-track">
+      <div class="timeline-progress" id="progress"></div>
+
+      <a href="projects/01-ai-3d-space.html" class="item-link">
+        <article class="item">
+          <div class="item-grid">
+            <div class="item-year">
+              <strong>2025</strong>
+            </div>
+            <div class="item-content">
+              <p class="item-role">UX Lead at Right Brain · LGE.com</p>
+              <h3>Will it fit, will it look right? <span class="item-arrow">↗</span></h3>
+              <p class="company">LGE.com · 3D home appliance simulation</p>
+              <p class="desc">
+                A 3D simulation that lets users place LG home appliances in their own space — answering two questions at once: aesthetic and dimensional.
+              </p>
+              <div class="tags">
+                <span class="tag">AI/UX</span>
+                <span class="tag">3D Simulation</span>
+                <span class="tag">E-commerce</span>
+                <span class="tag">Spatial UX</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <a href="projects/02-walking-reward.html" class="item-link">
+        <article class="item">
+          <div class="item-grid">
+            <div class="item-year">
+              <strong>2025</strong>
+            </div>
+            <div class="item-content">
+              <p class="item-role">UX Lead at Right Brain · Samsung Fire &amp; Marine</p>
+              <h3>Walking from data to motivation <span class="item-arrow">↗</span></h3>
+              <p class="company">Samsung Fire &amp; Marine Insurance · Walking service redesign</p>
+              <p class="desc">
+                A walking service redesign that goes beyond point-based rewards — building emotional connections through animal companions, peer-comparison insights, and real-time reward visibility.
+              </p>
+              <div class="tags">
+                <span class="tag">Health UX</span>
+                <span class="tag">Gamification</span>
+                <span class="tag">Behavioral Design</span>
+                <span class="tag">Financial UX</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <a href="projects/03-irislog.html" class="item-link">
+        <article class="item">
+          <div class="item-grid">
+            <div class="item-year">
+              <strong>2023</strong>
+            </div>
+            <div class="item-content">
+              <p class="item-kicker">How are you feeling now?</p>
+              <p class="item-role">Researcher &amp; Designer · Umeå Institute of Design</p>
+              <h3>Translating <em>emotion</em> into awareness <span class="item-arrow">↗</span></h3>
+              <p class="company">Master's Thesis · MFA in Interaction Design</p>
+              <p class="desc">
+                A 2-year research project on workplace self-awareness — grounded in 12 interviews, 2 workshops, and a 33-person cross-cultural survey. The result: Irislog, an emotion-recording service that makes space for noticing rather than measuring.
+              </p>
+              <div class="tags">
+                <span class="tag">Research</span>
+                <span class="tag">HCI</span>
+                <span class="tag">Emotional Design</span>
+                <span class="tag">MFA Thesis</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <a href="projects/04-b-zero.html" class="item-link">
+        <article class="item">
+          <div class="item-grid">
+            <div class="item-year">
+              <strong>2022</strong>
+            </div>
+            <div class="item-content">
+              <p class="item-kicker">BREATH</p>
+              <p class="item-role">BMW × Umeå Institute of Design</p>
+              <h3>Translating <em>mobility</em> into ecosystem <span class="item-arrow">↗</span></h3>
+              <p class="company">B_zero · Speculative mobility concept</p>
+              <p class="desc">
+                A speculative mobility concept where the vehicle joins the urban ecosystem through bioremediation. Designed in-car experience and companion app that translate a 2050 environmental vision into felt experience.
+              </p>
+              <div class="tags">
+                <span class="tag">Speculative Design</span>
+                <span class="tag">Mobility</span>
+                <span class="tag">Interaction Concept</span>
+                <span class="tag">BMW</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <a href="projects/05-u-plus-iot-sleep.html" class="item-link">
+        <article class="item">
+          <div class="item-grid">
+            <div class="item-year">
+              <strong>2018</strong>
+            </div>
+            <div class="item-content">
+              <p class="item-role">Product Manager at LG Uplus</p>
+              <h3>Sleep, <em>light</em>, and connection <span class="item-arrow">↗</span></h3>
+              <p class="company">LG Uplus · U+IoT 숙면등</p>
+              <p class="desc">
+                A connected sleep service combining ambient lighting, sound, and a sleep-state sensor — designed for the most personal time of day. Led end-to-end as Product Manager.
+              </p>
+              <div class="tags">
+                <span class="tag">IoT</span>
+                <span class="tag">Smart Home</span>
+                <span class="tag">Hardware UX</span>
+                <span class="tag">PM</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-cta">
+        Let's make something <em>thoughtful</em> — <a href="mailto:zeze102@gmail.com">say&nbsp;hello.</a>
+      </div>
+      <div class="footer-meta">
+        <a href="mailto:zeze102@gmail.com" style="color:inherit;text-decoration:none;">ZEZE102@GMAIL.COM</a>
+        <span>+82 10 0000 0000</span>
+        <span>SEOUL, KOREA</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hyunjin Shin</span>
+      <span>Crafted with care · Last updated May 2026</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Generate pixel row
+  const pixelRow = document.getElementById('pixelRow');
+  if (pixelRow) {
+    const count = Math.floor(window.innerWidth / 8);
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'pixel';
+      pixelRow.appendChild(p);
+    }
+  }
+
+  // Intersection observer for timeline items
+  const items = document.querySelectorAll('.item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 50);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+
+  items.forEach(item => observer.observe(item));
+
+  // Timeline progress line
+  const track = document.querySelector('.timeline-track');
+  const progress = document.getElementById('progress');
+  function updateProgress() {
+    if (!track || !progress) return;
+    const rect = track.getBoundingClientRect();
+    const trackTop = rect.top;
+    const trackHeight = rect.height;
+    const viewportH = window.innerHeight;
+    const scrolled = Math.max(0, viewportH * 0.5 - trackTop);
+    const total = trackHeight;
+    const pct = Math.min(1, Math.max(0, scrolled / total));
+    progress.style.height = (pct * trackHeight) + 'px';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // Soft parallax on blobs
+  const blobs = document.querySelectorAll('.blob');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    blobs.forEach((b, i) => {
+      const speed = (i + 1) * 0.04;
+      b.style.transform = `translateY(${y * speed}px)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>

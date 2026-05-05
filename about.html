@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Hyunjin Shin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #999;
+    --line: #e8e8e8;
+    --line-soft: #f0f0f0;
+    --blur-1: #d4e4ff;
+    --accent: #ff4500;
+
+    --display: 'Archivo', -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* === SINGLE BLOB === */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+    width: 600px;
+    height: 600px;
+    background: var(--blur-1);
+    top: -160px;
+    right: -180px;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-back {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); }
+  .nav-back-arrow { display: inline-block; transition: transform 0.2s; }
+  .nav-back:hover .nav-back-arrow { transform: translateX(-3px); }
+  .nav-menu {
+    display: flex;
+    gap: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .nav-menu a {
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+  .nav-menu a.active {
+    opacity: 1;
+    font-weight: 500;
+  }
+  .nav-menu a:hover { opacity: 1; }
+
+  /* === PAGE WRAPPER === */
+  .page {
+    padding-top: 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === HERO HEADER === */
+  .about-header {
+    text-align: center;
+    padding: 120px 40px 80px;
+  }
+  .about-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-bottom: 32px;
+  }
+  .about-title {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 144;
+  }
+  .about-title em {
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+  .about-subtitle {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    letter-spacing: -0.005em;
+  }
+
+  /* === READING BODY (680px centered) === */
+  .reading-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* === INTRO === */
+  .intro-text p {
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .intro-text p:last-child { margin-bottom: 0; }
+  .intro-text p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .intro-text p em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* === META BAR === */
+  .meta-bar {
+    text-align: center;
+    padding: 80px 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    line-height: 2;
+  }
+  .meta-bar strong {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* === DIVIDER === */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 100px 0;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 40px;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .divider-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  /* === SECTION HEADER === */
+  .section-title {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 64px;
+    font-variation-settings: "opsz" 72;
+  }
+
+  /* === CAREER SECTION === */
+  .career-section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .career-item {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+  .career-item:last-child { margin-bottom: 0; }
+
+  .career-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    padding-top: 4px;
+    line-height: 1.6;
+  }
+
+  .career-org {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .career-role {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+    letter-spacing: 0;
+  }
+  .career-desc {
+    font-family: var(--display);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .career-desc p { margin-bottom: 10px; }
+  .career-desc p:last-child { margin-bottom: 0; }
+  .career-desc ul {
+    list-style: none;
+    padding: 0;
+  }
+  .career-desc ul li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .career-desc ul li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--ink-mute);
+  }
+
+  /* === PUBLICATIONS === */
+  .pub-section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .pub-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+    align-items: baseline;
+  }
+  .pub-item:last-child { margin-bottom: 0; }
+  .pub-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+  }
+  .pub-citation {
+    font-family: var(--display);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .pub-citation em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* === EXPERTISE === */
+  .expertise-section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .expertise-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    align-items: baseline;
+  }
+  .expertise-row:last-child { margin-bottom: 0; }
+  .expertise-label {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .expertise-content {
+    font-family: var(--display);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 120px;
+    padding: 60px 40px 48px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-back {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .footer-back:hover { color: var(--ink); }
+  .footer-back-arrow { display: inline-block; transition: transform 0.2s; }
+  .footer-back:hover .footer-back-arrow { transform: translateX(-3px); }
+  .footer-right {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    text-align: right;
+    line-height: 1.8;
+  }
+  .footer-right a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-right a:hover { color: var(--ink); }
+
+  /* === MOBILE === */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-menu { gap: 20px; }
+    .about-header { padding: 100px 24px 60px; }
+    .reading-body { padding: 0 24px; }
+    .section-divider { padding: 0 24px; margin: 80px auto; }
+    .career-section,
+    .pub-section,
+    .expertise-section { padding: 0 24px; }
+    .career-item { grid-template-columns: 1fr; gap: 8px; }
+    .career-year { padding-top: 0; }
+    .pub-item { grid-template-columns: 48px 1fr; gap: 16px; }
+    .expertise-row { flex-direction: column; gap: 6px; }
+    .expertise-label { min-width: auto; }
+    footer { padding: 48px 24px; flex-direction: column; align-items: flex-start; }
+    .footer-right { text-align: left; }
+    .blob { width: 360px; height: 360px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob"></div>
+
+<nav>
+  <a href="portfolio.html" class="nav-back">
+    <span class="nav-back-arrow">←</span>
+    Back to work
+  </a>
+  <div class="nav-menu">
+    <a href="portfolio.html#work">Work</a>
+    <a href="about.html" class="active">About</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="about-header">
+    <div class="about-label">— About</div>
+    <h1 class="about-title">Hi, I'm <em>Hyunjin Shin</em>.</h1>
+    <p class="about-subtitle">a designer-researcher based in Seoul.</p>
+  </header>
+
+  <!-- INTRO -->
+  <div class="reading-body">
+    <div class="intro-text">
+      <p>
+        Hi — I'm Hyunjin Shin, a designer-researcher in Seoul. I have always been fascinated by the <em>interplay</em> between technological shifts, human behavior, and societal impact. This deep curiosity is the core reason I have dedicated my career to UX. I strive to bridge the gap between innovation and human values, transforming complex technological challenges into meaningful, <em>life-centered</em> experiences.
+      </p>
+      <p>
+        The work I keep returning to sits at one intersection: how does design <em>make space for</em> what users already feel, sense, and know? My recent work at Right Brain explores generative AI's inherent uncertainty as design material. My Master's thesis at Umeå Institute of Design examined emotional self-awareness in the workplace. And nine years in smart home design at LG Uplus have, with critical distance, become the foundation for questions I cannot answer through industry alone.
+      </p>
+      <p>
+        I am applying to the <em>EuroTech PhD program at TU/e and DTU</em> on rebound effects in home automation through alternative design aesthetics — a direction my practice has been moving toward without yet having the language for it. This portfolio is, in part, an articulation of why.
+      </p>
+    </div>
+  </div>
+
+  <!-- META BAR -->
+  <div class="meta-bar">
+    <strong>Now:</strong> Designer-researcher in Seoul &nbsp;·&nbsp;
+    <strong>Based:</strong> Seoul &nbsp;·&nbsp;
+    <strong>Available:</strong> 2026 Q3
+  </div>
+
+  <!-- DIVIDER 01 -->
+  <div class="section-divider">
+    <span class="divider-num">01</span>
+  </div>
+
+  <!-- SECTION 01: Career & Education -->
+  <div class="career-section">
+    <h2 class="section-title">Career &amp; Education</h2>
+
+    <div class="career-item">
+      <div class="career-year">2024 –<br>Present</div>
+      <div>
+        <div class="career-org">Right Brain</div>
+        <div class="career-role">Senior UX Designer · Seoul</div>
+        <div class="career-desc">
+          <ul>
+            <li>Led UX design for a generative AI-based virtual home appliance placement service within the 3D space of LG Electronics (LGE.COM)</li>
+            <li>Proposed and led UX concept development for KT AI Agent, Samsung Insurance App, and KT Skylife platform redesign</li>
+            <li>Integrated generative AI into UX workflows to enhance process efficiency</li>
+            <li>Delivered wireframes, flows, and detailed specifications for mobile and web platforms</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <div class="career-year">2021 –<br>2023</div>
+      <div>
+        <div class="career-org">Umeå Institute of Design</div>
+        <div class="career-role">MFA in Interaction Design · Umeå, Sweden</div>
+        <div class="career-desc">
+          <p>Focused on exploring emotional awareness, human-AI interaction, and participatory design methods. Researched how digital and physical interfaces can facilitate empathy and self-reflection. Graduation project investigated emotional self-dialogue and design's role in shaping inner communication.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <div class="career-year">2010 –<br>2019</div>
+      <div>
+        <div class="career-org">LG Uplus</div>
+        <div class="career-role">Product Manager / UX Designer · Seoul</div>
+        <div class="career-desc">
+          <ul>
+            <li>Planned and launched a sleep IoT service including sleep sensors and ambient lighting (U+IoT 숙면등, 2018)</li>
+            <li>Led UX design across Android, iOS, IPTV, and mirror display devices</li>
+            <li>Worked on services including photo cloud, telecom messenger, and voice call UI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <div class="career-year">2008 –<br>2009</div>
+      <div>
+        <div class="career-org">Innoiz</div>
+        <div class="career-role">UX Designer · Seoul</div>
+        <div class="career-desc">
+          <ul>
+            <li>Developed wireframes, specifications, and IA for a real-time messaging app</li>
+            <li>Worked in a UX consulting context on client-based projects</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <div class="career-year">2007 –<br>2008</div>
+      <div>
+        <div class="career-org">KIST</div>
+        <div class="career-role">Researcher · Seoul</div>
+        <div class="career-desc">
+          <ul>
+            <li>Proposed UX concepts for tabletop and multi-touch display systems</li>
+            <li>Designed new interaction models for government research projects</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <div class="career-year">2005 –<br>2007</div>
+      <div>
+        <div class="career-org">Sogang University</div>
+        <div class="career-role">M.A. in Art Technology · Seoul</div>
+        <div class="career-desc">
+          <p>Studied interactive media and experience design, combining technology and storytelling. Explored emotional communication through digital installations and user participation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="career-item">
+      <div class="career-year">2001 –<br>2005</div>
+      <div>
+        <div class="career-org">Ewha Womans University</div>
+        <div class="career-role">B.F.A. in Painting &amp; Print Making · Seoul</div>
+        <div class="career-desc">
+          <p>Developed a strong foundation in visual composition, color, and artistic expression. Trained in fine arts but gradually transitioned from traditional media to digital form. This background continues to influence my design approach, balancing intuition and structure.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DIVIDER 02 -->
+  <div class="section-divider">
+    <span class="divider-num">02</span>
+  </div>
+
+  <!-- SECTION 02: Publications -->
+  <div class="pub-section">
+    <h2 class="section-title">Publications</h2>
+
+    <div class="pub-item">
+      <div class="pub-year">2026</div>
+      <div class="pub-citation">Shin, H. <em>An AI–UX Design Process for Generative Image AI: A Framework for Managing Uncertainty.</em> Poster presented at the HCI Korea 2026 Conference, Republic of Korea.</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">2023</div>
+      <div class="pub-citation">Shin, H. <em>Designing for Emotional Intelligence in the Workplace.</em> Master's Thesis, Umeå Institute of Design, Umeå University.</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">2016</div>
+      <div class="pub-citation">Shin, H. <em>Reflexibility on Mirror Display.</em> Extended Abstracts of HCI Korea 2016.</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">2013</div>
+      <div class="pub-citation">Shin, H. <em>One-Touch UI for Easy Connection Between Smart Devices in N-Screen.</em> HCI Korea 2013.</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">2011</div>
+      <div class="pub-citation">Shin, H. <em>Effect of Aesthetic Design Elements on Tabletop Display Interaction.</em> HCII 2011.</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">2009</div>
+      <div class="pub-citation">Shin, H. <em>A Study of Family UI on Multi-Platform.</em> HCI Korea 2009.</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">2008</div>
+      <div class="pub-citation">Shin, H., et al. <em>Select-and-Point: A Novel Interface for Multi-Device Connection Based on Hand Gestures.</em> CHI 2008.</div>
+    </div>
+
+  </div>
+
+  <!-- DIVIDER 03 -->
+  <div class="section-divider">
+    <span class="divider-num">03</span>
+  </div>
+
+  <!-- SECTION 03: Expertise -->
+  <div class="expertise-section">
+    <h2 class="section-title">Expertise</h2>
+
+    <div class="expertise-row">
+      <div class="expertise-label">Tools</div>
+      <div class="expertise-content">Figma · Adobe CC (Photoshop, Illustrator) · ProtoPie · Adobe Premiere</div>
+    </div>
+    <div class="expertise-row">
+      <div class="expertise-label">Skills</div>
+      <div class="expertise-content">User Research · Usability Testing · Journey Mapping · Personas · Storyboarding · Affinity Diagrams · Workshopping · Information Architecture · Wireframing</div>
+    </div>
+    <div class="expertise-row">
+      <div class="expertise-label">Languages</div>
+      <div class="expertise-content">Korean (native) · English (fluent)</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="portfolio.html" class="footer-back">
+      <span class="footer-back-arrow">←</span>
+      Back to work
+    </a>
+    <div class="footer-right">
+      <a href="mailto:zeze102@gmail.com">zeze102@gmail.com</a><br>
+      © 2026 Hyunjin Shin
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const blob = document.querySelector('.blob');
+  window.addEventListener('scroll', () => {
+    blob.style.transform = `translateY(${window.scrollY * 0.04}px)`;
+  }, { passive: true });
+</script>
+
+</body>
+</html>

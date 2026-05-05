@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BREATH / B_zero — Hyunjin Shin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #999;
+    --line: #e8e8e8;
+    --line-soft: #f0f0f0;
+    --blur-1: #d4e4ff;
+    --blur-2: #ffe0d0;
+    --blur-3: #e8d4ff;
+    --accent: #ff4500;
+
+    --display: 'Archivo', -apple-system, sans-serif;
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--display);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* === BACKGROUND BLOBS === */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 480px; height: 480px; background: var(--blur-1); top: -100px; right: -120px; }
+  .blob-2 { width: 360px; height: 360px; background: var(--blur-2); top: 60vh; left: -100px; }
+  .blob-3 { width: 280px; height: 280px; background: var(--blur-3); top: 130vh; right: 20%; opacity: 0.35; }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .back-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--ink); }
+  .back-arrow { display: inline-block; transition: transform 0.2s; }
+  .back-link:hover .back-arrow { transform: translateX(-3px); }
+
+  /* === PAGE WRAPPER === */
+  .page {
+    padding-top: 100px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === PROJECT HEADER === */
+  .project-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+  }
+  .project-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .project-label::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--ink-mute);
+  }
+  .project-title-question {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.5vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.5vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-variation-settings: "opsz" 144;
+  }
+  .project-title em {
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+  .project-subtitle {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  /* === PROJECT LAYOUT === */
+  .project-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  /* === META SIDEBAR === */
+  .meta-sidebar {
+    position: sticky;
+    top: 120px;
+  }
+  .meta-block { margin-bottom: 40px; }
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .meta-value {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .meta-value.accent { color: var(--accent); }
+  .meta-list {
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .meta-list li::before {
+    content: '— ';
+    color: var(--ink-mute);
+  }
+  .meta-list .meta-me {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .meta-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--ink-soft);
+  }
+
+  /* === PROJECT BODY === */
+  .project-body { max-width: 720px; }
+
+  .project-body h2 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    margin-top: 80px;
+    font-variation-settings: "opsz" 72;
+  }
+  .project-body h2:first-child { margin-top: 0; }
+
+  .project-body h3 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+    margin-top: 48px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .project-body p {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .project-body p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .project-body p em {
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .project-body ul {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .project-body ul li {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .project-body ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-mute);
+  }
+
+  /* Blockquote */
+  .project-body blockquote {
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 28px;
+    margin: 48px 0;
+  }
+  .project-body blockquote p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 0;
+    font-variation-settings: "opsz" 72;
+  }
+
+  /* Divider */
+  .section-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--line);
+    margin: 80px 0;
+  }
+
+  /* === IMAGE PLACEHOLDERS === */
+  .img-placeholder {
+    border: 1.5px dashed var(--line);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 48px 0;
+    background: var(--line-soft);
+  }
+  .img-placeholder.ratio-16-9 { aspect-ratio: 16 / 9; }
+  .img-placeholder.ratio-1-1 { aspect-ratio: 1 / 1; }
+  .img-placeholder span {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+  }
+
+  /* === CASE MEDIA === */
+  .case-image {
+    margin: 48px 0;
+  }
+  .case-image img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+  figcaption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+  }
+
+  /* === PROJECT NAV === */
+  .project-nav {
+    border-top: 1px solid var(--line);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-item.nav-next { align-items: flex-end; }
+  .nav-dir-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+  .nav-link {
+    font-family: var(--serif);
+    font-size: clamp(15px, 1.8vw, 22px);
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 72;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--accent); }
+  .nav-arrow { transition: transform 0.3s; }
+  .nav-item.nav-prev .nav-link:hover .nav-arrow { transform: translateX(-4px); }
+  .nav-item.nav-next .nav-link:hover .nav-arrow { transform: translateX(4px); }
+
+  /* === MOBILE === */
+  @media (max-width: 1024px) {
+    .project-layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .meta-sidebar {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 48px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .project-header { padding: 60px 24px 40px; }
+    .project-layout { padding: 0 24px 80px; }
+    .meta-sidebar { grid-template-columns: 1fr; }
+    .project-nav { padding: 48px 24px; flex-direction: column; gap: 32px; }
+    .nav-item.nav-next { align-items: flex-start; }
+    .blob-1 { width: 300px; height: 300px; }
+    .blob-2 { width: 240px; height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<nav>
+  <a href="../portfolio.html" class="back-link">
+    <span class="back-arrow">←</span>
+    Back
+  </a>
+</nav>
+
+<div class="page">
+
+  <!-- PROJECT HEADER -->
+  <header class="project-header">
+    <div class="project-label">04 / Speculative Design · 2022</div>
+    <p class="project-title-question">BREATH</p>
+    <h1 class="project-title">Translating <em>mobility</em> into ecosystem.</h1>
+    <p class="project-subtitle">An interaction concept for B_zero, a speculative mobility project with BMW × Umeå Institute of Design (2022)</p>
+  </header>
+
+  <!-- PROJECT LAYOUT -->
+  <div class="project-layout">
+
+    <!-- SIDEBAR META -->
+    <aside class="meta-sidebar">
+      <div class="meta-block">
+        <div class="meta-label">Period</div>
+        <div class="meta-value">2022</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Type</div>
+        <div class="meta-value">Industry collaboration<br>BMW × Umeå UID</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Role</div>
+        <div class="meta-value accent">Interaction Design</div>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Team</div>
+        <ul class="meta-list">
+          <li><span class="meta-me">Hyunjin Shin</span> · MFA IxD</li>
+          <li>Wan Zhehui · MFA Trans.</li>
+          <li>Stella Sabadi · MFA Trans.</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Key Responsibilities</div>
+        <ul class="meta-list">
+          <li>BREATH interaction concept</li>
+          <li>Bioremediation → in-vehicle UX</li>
+          <li>Experiential layer design</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Outcome</div>
+        <ul class="meta-list">
+          <li>BMW × Umeå showcase</li>
+          <li>Exhibited at Umeå UID</li>
+        </ul>
+      </div>
+      <div class="meta-block">
+        <div class="meta-label">Tags</div>
+        <div class="meta-tags">
+          <span class="meta-tag">Speculative Design</span>
+          <span class="meta-tag">Mobility</span>
+          <span class="meta-tag">Interaction Concept</span>
+          <span class="meta-tag">BMW</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- BODY CONTENT -->
+    <main class="project-body">
+
+      <h2>Introduction</h2>
+      <p>
+        What will mobility look like in our society in 2050?
+      </p>
+      <p>
+        Through speculative design, we imagined a future that places more value on the environment than the present does. We applied an environmental purification concept to mobility itself — making the vehicle not just a means of transportation, but a means of purification. Users move, and as they do, the act of moving becomes part of cleaning the air.
+      </p>
+      <p>
+        I worked on the mobility experience and the companion app, alongside two transportation designers — Wan Zhehui (Skylar) and Stella Sabadi — within a BMW × Umeå Institute of Design collaboration in 2022.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/01-hero.jpg" alt="B_zero — main visual">
+        <figcaption>B_zero — main visual</figcaption>
+      </figure>
+
+      <h2>Approach — What will future society look like?</h2>
+      <p>
+        Mobility cannot be designed in isolation. It is shaped by the technology, life, and values of its society. To design future mobility, we first had to imagine the future of 2050 — drawing on statistics across technology, society, and economy.
+      </p>
+      <p>
+        We used <strong>speculative design</strong> as our methodology — not to invent fantasy, but to look for signals in the present and project them forward, then bring those future scenarios back to ask new questions of the present.
+      </p>
+
+      <blockquote>
+        <p>Speculative design is a methodology based on speculation. It is not simply imagination, but a way of looking for signals in the present to envision the future and bringing those scenarios back to ask us questions again.</p>
+      </blockquote>
+
+      <p>
+        Based on positive trajectories, we predicted a future where stricter environmental regulations led to a more stable, cleaner society — one where awareness of the environment had become paramount after years of rising sea levels and global boiling.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/02-future-2050.png" alt="2050 Seoul, South Korea">
+        <figcaption>2050 Seoul, South Korea</figcaption>
+      </figure>
+
+      <h2>Concept — Bioremediation</h2>
+      <p>
+        A novel mobility service aligned with future social trends and new values.
+      </p>
+      <p>
+        We applied the concept of <strong>bioremediation</strong> — self-cleaning through living organisms — to mobility. In this future, mobility carries the meaning of purification. Microorganisms on the vehicle decompose pollutants and turn them into substances harmless to the environment.
+      </p>
+
+      <blockquote>
+        <p>Bioremediation is the use of microorganisms, fungi, plants, or their enzymes to restore a polluted environment to its original state. (Mohee et al. 2012)</p>
+      </blockquote>
+
+      <p>
+        The vehicle becomes a participant in its environment, not just a passenger through it.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/03-bioremediation-concept.png" alt="Mobile Bioremediation in 2050">
+        <figcaption>The concept of Mobile Bioremediation in 2050</figcaption>
+      </figure>
+
+      <h2>Design</h2>
+
+      <h3>Bioremediation-inspired interior</h3>
+      <p>
+        The interior was designed to make the abstract concept of green mobility <em>feelable</em> in the user's body. Rather than displaying purification status as data points alone, we built it into the form itself:
+      </p>
+      <ul>
+        <li>A <strong>bio-screen</strong> that visualizes the purification status in real time</li>
+        <li>Interior surfaces that move with a slow, breathing motion — animating the vehicle as a living organism</li>
+        <li>A purification device made of microorganisms expressed in visible layers</li>
+      </ul>
+      <p>
+        The interior raises awareness not by lecturing the user, but by surrounding them with a living atmosphere.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/04-interior-design-01.png" alt="Bio-screen and interior elements">
+        <figcaption>01. Bio-screen showing purification status / 02. Breathing interior surfaces / 03. Layered microorganism device</figcaption>
+      </figure>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/04-interior-design-02.png" alt="Interior design with bioremediation concept">
+        <figcaption>Interior design with bioremediation concept (designed by Skylar, Stella)</figcaption>
+      </figure>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/04-interior-design-03.png" alt="Exterior design with microorganisms">
+        <figcaption>Exterior design with a layer of microorganisms (designed by Skylar, Stella)</figcaption>
+      </figure>
+
+      <h3>Mobile app — the journey before the ride</h3>
+      <p>
+        What kind of experience would users have in a self-driving environmental cleanup vehicle? Not just fast, convenient, comfortable — but also aware.
+      </p>
+      <p>
+        I designed the companion app around three moments of the journey:
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/05-app-design-01.png" alt="Calling the mobility — app interface">
+        <figcaption>Calling the mobility — overall app interface</figcaption>
+      </figure>
+
+      <p>
+        <strong>Before leaving — choosing your route.</strong><br>
+        The app lets users call a vehicle and choose between routes. The faster route, or the one that does more for the environment. The choice itself becomes a small daily act of environmental decision-making.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/05-app-design-02.png" alt="Before leaving — route choice">
+        <figcaption>Before leaving — choose your route, speed or environment</figcaption>
+      </figure>
+
+      <p>
+        <strong>During the ride — feeling the breath.</strong><br>
+        The interior's breathing motion is mirrored in the app. Users see what each microorganism is doing in real time — purification made visible, knowable, present.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/05-app-design-03.png" alt="Feel breath">
+        <figcaption>Feel breath — what each microorganism is doing</figcaption>
+      </figure>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/05-app-design-04.png" alt="Purification in real time">
+        <figcaption>Know what they're doing — purification in real time</figcaption>
+      </figure>
+
+      <p>
+        <strong>Across the journey — knowing the air.</strong><br>
+        The app surfaces air quality information along the route. Users come to recognize the value of clean air not as abstraction but as something they pass through.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/05-app-design-05.png" alt="Air quality along the route">
+        <figcaption>Know the importance of clean air — air quality along the route</figcaption>
+      </figure>
+
+      <blockquote>
+        <p>"What I hear, I forget. What I see, I remember. What I do, I understand."</p>
+      </blockquote>
+
+      <div class="section-divider"></div>
+
+      <h2>Reflection</h2>
+      <p>
+        Through speculative design, I was able to explore future possibilities without the limits of the present. This project, prioritizing environmental values, mattered to me because it asked what mobility could <em>contribute</em> rather than just <em>consume</em>.
+      </p>
+      <p>
+        Imagining a cleaner future, I considered mobility beyond transportation — incorporating purification devices and offering educational experiences that raise environmental awareness in users. The vehicle stops being a tool of movement and becomes a quiet teacher, embedded in everyday life.
+      </p>
+      <p>
+        This was the project where I first encountered the idea that design could expand the user's awareness of their environment, rather than only narrowing it to immediate need. A direction I keep returning to.
+      </p>
+
+      <figure class="case-image">
+        <img src="../images/projects/04-b-zero/06-final.png" alt="2050 — Mobile bioremediation">
+        <figcaption>2050 — Mobile bioremediation</figcaption>
+      </figure>
+
+    </main>
+  </div>
+
+  <!-- PROJECT NAV -->
+  <div class="project-nav">
+    <div class="nav-item nav-prev">
+      <div class="nav-dir-label">← Previous</div>
+      <a href="03-irislog.html" class="nav-link">
+        <span class="nav-arrow">←</span>
+        How are you feeling now?
+      </a>
+    </div>
+    <div class="nav-item nav-next">
+      <div class="nav-dir-label">Next →</div>
+      <a href="05-u-plus-iot-sleep.html" class="nav-link">
+        U+IoT Sleep Light
+        <span class="nav-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const blobs = document.querySelectorAll('.blob');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    blobs.forEach((b, i) => {
+      const speed = (i + 1) * 0.04;
+      b.style.transform = `translateY(${y * speed}px)`;
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>

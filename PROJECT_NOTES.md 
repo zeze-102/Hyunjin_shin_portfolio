@@ -1,0 +1,29 @@
+# Portfolio Project Notes
+
+## 목적
+TU/e EuroTech PhD 지원용 포트폴리오
+주제: Addressing Rebound Effects in Home Automation 
+through Alternative Design Aesthetics
+
+## 디자인 시스템
+design.md 참조
+
+## 현재 상태
+- ✅ 메인 페이지 (5개 프로젝트 타임라인)
+- ✅ 5개 상세 케이스 스터디
+- ✅ About 페이지 (Editorial Reading 스타일)
+- ⏳ 다음 작업: CV PDF 연결
+
+## 진행 중인 작업
+[지금 하고 있는 것]
+
+## 다음 작업
+- [ ] CV PDF 업로드 + Download CV 버튼 연결
+- [ ] 이미지 자리에 실제 이미지 추가
+- [ ] Vercel 배포
+
+## 디자인 원칙
+- 폰트: Archivo + Fraunces + JetBrains Mono
+- 색상: 흑/백 + 액센트 vermilion (#ff4500)
+- 톤: editorial, minimalist
+- 시그니처: "Translation" 패턴
